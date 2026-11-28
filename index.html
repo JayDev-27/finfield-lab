@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore how a cooling fin loses heat in an interactive 3D engineering lab.">
+  <meta name="theme-color" content="#f4f2ed">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>Finfield Lab — Heat has a shape.</title>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to the lab</a>
+  <header class="nav">
+    <a class="wordmark" href="#" aria-label="Finfield Lab home"><i aria-hidden="true"></i>FINFIELD <span>LAB</span></a>
+    <nav aria-label="Main navigation"><a href="#lab">The lab</a><a href="#model">The model</a></nav>
+  </header>
+  <main>
+    <section class="hero-track" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-inner shell">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="index-dot"></span> FIELD GUIDE TO HEAT TRANSFER</p>
+            <h1 id="hero-title">Heat has<br>a <em>shape.</em></h1>
+            <p>Why does a longer cooling fin eventually stop helping? Follow the heat through a metal fin, then change the design and see what happens.</p>
+            <a class="primary" href="#lab">Open the lab <span aria-hidden="true">↘</span></a>
+          </div>
+          <figure class="hero-figure">
+            <div class="figure-top"><span>FIG. 01 / EXTRUDED HEAT SINK</span><span class="viewport-mark" aria-hidden="true">⌖</span></div>
+            <div class="hero-view technical-grid" data-view="hero">
+              <canvas class="fallback" role="img" aria-label="Isometric illustration of a heat sink and an individual fin"></canvas>
+            </div>
+            <figcaption class="figure-caption">
+              <span class="figure-title" data-stage-title>01 / THE HEAT SINK</span>
+              <span data-stage-detail>Fins give the metal more surface area in contact with air.</span>
+            </figcaption>
+          </figure>
+          <div class="hero-foot"><span><b aria-hidden="true">↓</b> SCROLL TO FOLLOW THE HEAT</span><span data-progress aria-hidden="true"><i></i><i></i><i></i></span><span>CONDUCTION → CONVECTION</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="lab" class="lab shell" tabindex="-1" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="index-dot"></span> THE EXPERIMENT</p><h2 id="lab-title">The fin bench.</h2></div>
+        <p>Pick a starting case. Save it as a baseline, then change one variable to see what it does.</p>
+      </div>
+      <div class="lab-grid">
+        <form class="controls panel" id="controls">
+          <div class="panel-heading"><h3>Design inputs</h3><button class="text-button" type="reset">Reset</button></div>
+          <div class="presets" role="group" aria-label="Starting cases">
+            <button type="button" data-preset="passive" aria-pressed="true">Passive</button>
+            <button type="button" data-preset="fan" aria-pressed="false">Fan-cooled</button>
+            <button type="button" data-preset="long" aria-pressed="false">Long steel</button>
+          </div>
+          <label class="field" for="material">Fin material <output id="material-value"></output></label>
+          <select name="material" id="material"><option value="aluminum">Aluminum</option><option value="copper">Copper</option><option value="steel">Stainless steel</option></select>
+          <label class="field" for="length">Fin length <output id="length-value" for="length"></output></label>
+          <input type="range" id="length" name="length" min="20" max="150" step="1" value="75">
+          <label class="field" for="thickness">Fin thickness <output id="thickness-value" for="thickness"></output></label>
+          <input type="range" id="thickness" name="thickness" min="1" max="8" step="0.5" value="3">
+          <label class="field" for="h">Convection coefficient <output id="h-value" for="h"></output></label>
+          <input type="range" id="h" name="h" min="5" max="100" step="1" value="25">
+          <fieldset class="tip-field"><legend>Tip condition</legend>
+            <label><input name="tip" type="radio" value="convective" checked><span>Convective</span></label>
+            <label><input name="tip" type="radio" value="insulated"><span>Insulated</span></label>
+          </fieldset>
+          <p class="fixed-values">Fixed width 32 mm · Base 90 °C · Air 25 °C</p>
+        </form>
+        <div class="measurements">
+          <div class="panel specimen">
+            <div class="panel-heading"><h3>Thermal view</h3><button type="button" class="text-button" id="rotate" disabled>Rotate view ↻</button></div>
+            <div class="lab-view technical-grid" data-view="lab">
+              <canvas class="fallback" role="img" aria-label="Isometric temperature map of one fin, with a marker at the probe position"></canvas>
+              <span class="view-code" id="view-code">2D PROJECTION</span>
+              <div class="thermal-legend"><span>25 °C</span><i></i><span>90 °C</span></div>
+            </div>
+            <div class="probe">
+              <label for="probe">Probe position <output id="probe-distance" for="probe"></output></label>
+              <input type="range" id="probe" min="0" max="100" step="1" value="50">
+              <output id="probe-temp" for="probe length thickness h material"></output>
+            </div>
+          </div>
+          <div class="metrics">
+            <div><span>Heat removed</span><output id="heat"></output><small id="heat-detail">per fin at the base</small></div>
+            <div><span>Fin efficiency</span><output id="efficiency"></output><small>of an isothermal fin</small></div>
+            <div><span>Tip temperature</span><output id="tip-temp"></output><small>at the far end</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel plot-panel">
+        <div class="panel-heading plot-heading">
+          <div><h3>Temperature profile</h3><p>Distance is measured from the base along each fin.</p></div>
+          <div class="plot-actions"><button class="outline" id="compare" type="button" aria-pressed="false">Save baseline</button><button class="text-button" id="export" type="button">Download CSV ↓</button></div>
+        </div>
+        <div class="plot-wrap"><canvas id="plot" role="img" aria-label="Temperature versus distance chart"></canvas></div>
+        <div class="plot-foot"><span><i></i> Current fin</span><span id="baseline-key" hidden><i></i> <span id="baseline-name">Baseline</span></span><span id="comparison-status" role="status"></span></div>
+      </div>
+    </section>
+    <section id="model" class="method" aria-labelledby="model-title">
+      <div class="shell">
+        <div class="section-head"><div><p class="eyebrow"><span class="index-dot"></span> THE EQUATIONS</p><h2 id="model-title">From metal to air.</h2></div><p>Heat conducts along the fin and leaves its sides by convection. Each cross-section is represented by one temperature.</p></div>
+        <div class="equations">
+          <article><h3>Temperature along the fin</h3><p class="formula">θ″ − m²θ = 0 <span>m² = hP / (kA)</span></p><p>θ is the temperature above ambient. <var>h</var> describes convection, <var>P</var> is the exposed perimeter, <var>k</var> is thermal conductivity, and <var>A</var> is the cross-sectional area.</p><p class="live-equation" id="model-m"></p></article>
+          <article><h3>What happens at the tip</h3><p class="formula" id="tip-equation">−kA θ′(L) = hA θ(L)</p><p id="tip-explanation">The exposed tip loses heat to the air. An insulated tip instead has zero heat flow at the end.</p><p class="live-equation" id="model-tip"></p></article>
+          <article><h3>Heat entering at the base</h3><p class="formula">q = −kA θ′(0)</p><p>Heat entering the fin equals heat leaving its sides and tip at steady state. As a fin grows longer, its far end approaches the air temperature.</p><p class="live-equation" id="model-heat"></p></article>
+        </div>
+        <details class="limits"><summary>Model assumptions and sources</summary><p>The model uses one straight rectangular fin with a uniform cross-section, constant material properties and convection coefficient, and a prescribed base temperature. It omits radiation, contact resistance, transient effects and airflow between fins. The opening heat sink is illustrative. Results are for one fin.</p><p>The transverse Biot number is <strong id="biot"></strong> using <var>A/P</var> as the characteristic length. The 1D approximation assumes this value is much smaller than 1.</p><p><a href="https://web.mit.edu/course/16/16.unified/www/FALL/thermodynamics/notes/node128.html">MIT Unified Engineering fin derivation ↗</a></p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="wordmark" href="#" aria-label="Finfield Lab home"><i aria-hidden="true"></i>FINFIELD <span>LAB</span></a><a href="#lab">Back to the lab ↑</a></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
