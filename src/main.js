@@ -62,8 +62,16 @@ const sceneModule = new IntersectionObserver((entries, observer) => {
     if (!isIntersecting) continue;
     observer.unobserve(target);
     const mode = target.dataset.view;
+    const canvas = document.createElement('canvas');
+    let context;
+    try {
+      context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+    } catch {
+      continue;
+    }
+    if (!context) continue;
     import('./scene.js').then(({ mountScene }) => {
-      views[mode].draw = mountScene(target, mode, () => {
+      views[mode].draw = mountScene(target, mode, canvas, context, () => {
         views[mode].draw = null;
         syncView(mode);
       });
@@ -81,19 +89,23 @@ for (const [mode, view] of Object.entries(views)) {
   sceneModule.observe(view.host);
 }
 
+const stageButtons = [...document.querySelectorAll('[data-position]')];
+let compactSelection = null;
 let scrollFrame = 0;
 function updateHero() {
   scrollFrame = 0;
   const rect = track.getBoundingClientRect();
   if (rect.bottom <= 0 && previousStage >= 0) return;
   const navHeight = document.querySelector('.nav').offsetHeight;
-  if (reduced.matches) progress = 1;
+  if ((reduced.matches || shortHero.matches) && compactSelection !== null) progress = compactSelection;
+  else if (reduced.matches) progress = 1;
   else if (shortHero.matches) progress = clamp((navHeight - rect.top) / (rect.height * .55));
   else progress = clamp((navHeight - rect.top) / (track.offsetHeight - hero.offsetHeight));
   const stage = progress < .31 ? 0 : progress < .65 ? 1 : 2;
   if (stage !== previousStage) {
     [stageTitle.textContent, stageDetail.textContent] = stages[stage];
     stageProgress.dataset.stage = stage;
+    stageButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === stage)));
     previousStage = stage;
   }
   hero.style.setProperty('--copy-opacity', (1 - smooth((progress - .31) / .36) * .12).toFixed(3));
@@ -101,6 +113,18 @@ function updateHero() {
 }
 function scheduleHero() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHero);
+}
+for (const button of stageButtons) {
+  button.addEventListener('click', () => {
+    const position = Number(button.dataset.position);
+    if (reduced.matches || shortHero.matches) {
+      compactSelection = position;
+      updateHero();
+    } else {
+      const start = scrollY + track.getBoundingClientRect().top - document.querySelector('.nav').offsetHeight;
+      scrollTo({ top: start + position * (track.offsetHeight - hero.offsetHeight), behavior: 'instant' });
+    }
+  });
 }
 window.addEventListener('scroll', scheduleHero, { passive: true });
 window.addEventListener('resize', scheduleHero);

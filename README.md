@@ -79,3 +79,17 @@ npm run test:browser
 - The numerical suite checks both boundary conditions, energy conservation, the MIT analytical limit, diminishing returns, and CSV endpoints. It compares all three presets and 48 input-range corners to an independent 1,900-cell finite-volume solve using absolute tolerances of 0.0003 W and 0.0003 °C.
 - Browser tests run through the production preview. They cover WebGL and the scroll chapters, presets and reset, keyboard and plot probes, baseline comparison, rotation, CSV download, and a narrow reduced-motion session with WebGL disabled.
 - To regenerate the PNGs, run the production preview on port 4173 and run `npm run screenshots` from a second terminal. Set `FINFIELD_CHROMIUM` to use a local Chrome executable or `FINFIELD_URL` to point the screenshot script at another preview URL.
+
+## Thermal specimen bench
+
+The gallery opens with a brushed heat sink. Scroll or select Assembly, Section or Thermal to move from the full extrusion to the modelled fin. The bench pairs a temperature probe and three readouts with material, convection and tip controls. The displayed power and CSV still come from the steady-state solver.
+
+A pale field and a quiet caption give the extrusion most of the opening frame. The bench reserves the warmest surface for heat removed. [teenage engineering style study](https://styles.refero.design/style/aecf9dda-5cba-4dc7-9e73-59b65d895cdf)
+
+Roughness, metallic response, softened edges and a procedurally drawn brush texture distinguish the metal from the temperature overlay. [Three.js MeshStandardMaterial documentation](https://threejs.org/docs/pages/MeshStandardMaterial.html)
+
+The metal texture is generated in the browser. Three.js, its rounded-box add-on, Bricolage Grotesque and DM Sans ship with their notices in `public/licenses/`. Both fonts are served locally.
+
+## GitHub Pages build
+
+The Pages workflow tests the project and publishes the contents of `dist/` from `main`. Its production build command is `npm run build`. The project site runs under `/finfield-lab/`.

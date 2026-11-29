@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore how a cooling fin loses heat in an interactive 3D engineering lab.">
-  <meta name="theme-color" content="#f4f2ed">
+  <meta name="theme-color" content="#e6e7e1">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>Finfield Lab — Heat has a shape.</title>
 </head>
@@ -19,13 +19,16 @@
       <div class="hero">
         <div class="hero-inner shell">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="index-dot"></span> FIELD GUIDE TO HEAT TRANSFER</p>
+            <p class="eyebrow"><span class="index-dot"></span> THERMAL ENGINEERING</p>
             <h1 id="hero-title">Heat has<br>a <em>shape.</em></h1>
-            <p>Why does a longer cooling fin eventually stop helping? Follow the heat through a metal fin, then change the design and see what happens.</p>
+            <p>Trace the heat from a metal base into the air. Then size one fin and measure the watts it removes.</p>
             <a class="primary" href="#lab">Open the lab <span aria-hidden="true">↘</span></a>
+            <dl class="boundary"><div><dt>Base</dt><dd>90 °C</dd></div><div><dt>Air</dt><dd>25 °C</dd></div></dl>
           </div>
           <figure class="hero-figure">
-            <div class="figure-top"><span>FIG. 01 / EXTRUDED HEAT SINK</span><span class="viewport-mark" aria-hidden="true">⌖</span></div>
+            <div class="figure-top"><span>Extruded heat sink</span><div class="stage-selector" role="group" aria-label="Specimen view">
+              <button type="button" data-position="0">Assembly</button><button type="button" data-position=".52">Section</button><button type="button" data-position="1">Thermal</button>
+            </div></div>
             <div class="hero-view technical-grid" data-view="hero">
               <canvas class="fallback" role="img" aria-label="Isometric illustration of a heat sink and an individual fin"></canvas>
             </div>
@@ -34,13 +37,13 @@
               <span data-stage-detail>Fins give the metal more surface area in contact with air.</span>
             </figcaption>
           </figure>
-          <div class="hero-foot"><span><b aria-hidden="true">↓</b> SCROLL TO FOLLOW THE HEAT</span><span data-progress aria-hidden="true"><i></i><i></i><i></i></span><span>CONDUCTION → CONVECTION</span></div>
+          <div class="hero-foot"><span><b aria-hidden="true">↓</b> SCROLL TO SECTION THE SPECIMEN</span><span data-progress aria-hidden="true"><i></i><i></i><i></i></span><span>CONDUCTION → CONVECTION</span></div>
         </div>
       </div>
     </section>
     <section id="lab" class="lab shell" tabindex="-1" aria-labelledby="lab-title">
       <div class="section-head">
-        <div><p class="eyebrow"><span class="index-dot"></span> THE EXPERIMENT</p><h2 id="lab-title">The fin bench.</h2></div>
+        <div><p class="eyebrow"><span class="index-dot"></span> STEADY-STATE SIMULATOR</p><h2 id="lab-title">The fin bench.</h2></div>
         <p>Pick a starting case. Save it as a baseline, then change one variable to see what it does.</p>
       </div>
       <div class="lab-grid">

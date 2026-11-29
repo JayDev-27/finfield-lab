@@ -1,10 +1,8 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { stageCut, stageHeat, thermalColor } from './views.js';
 
-export function mountScene(host, mode, onLoss) {
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
-  if (!context) return null;
+export function mountScene(host, mode, canvas, context, onLoss) {
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setClearColor(0x000000, 0);
@@ -17,20 +15,20 @@ export function mountScene(host, mode, onLoss) {
   const camera = new THREE.OrthographicCamera();
   const object = new THREE.Group();
   scene.add(object);
-  scene.add(new THREE.HemisphereLight(0xfff4f7, 0x7566a2, 2.6));
+  scene.add(new THREE.HemisphereLight(0xf9fff4, 0x5a625d, 2.6));
   const key = new THREE.DirectionalLight(0xfff0e8, 2.05);
   key.position.set(-5, 7, 7);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xd5c9ff, 1.08);
+  const rim = new THREE.DirectionalLight(0xe3f5ff, 1.08);
   rim.position.set(5, 3, -3);
   scene.add(rim);
 
   const box = new THREE.BoxGeometry(1, 1, 1);
   const boxEdges = new THREE.EdgesGeometry(box);
-  const edge = new THREE.LineBasicMaterial({ color: 0x392b53, transparent: true, opacity: .49 });
-  const metal = new THREE.MeshStandardMaterial({ color: 0x827298, roughness: .53, metalness: .28 });
-  const plateMat = new THREE.MeshStandardMaterial({ color: 0x51445f, roughness: .55, metalness: .30 });
-  const accent = new THREE.MeshStandardMaterial({ color: 0xc5aacf, roughness: .45, metalness: .23 });
+  const edge = new THREE.LineBasicMaterial({ color: 0x303a35, transparent: true, opacity: .49 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xadb5ae, roughness: .34, metalness: .52 });
+  const plateMat = new THREE.MeshStandardMaterial({ color: 0x65716c, roughness: .55, metalness: .30 });
+  const accent = new THREE.MeshStandardMaterial({ color: 0xb4c0b8, roughness: .45, metalness: .23 });
   const plate = new THREE.Mesh(box, plateMat);
   plate.scale.set(hero ? 5.75 : 2.15, .31, hero ? 3.15 : 2.64);
   plate.position.y = -.18;
@@ -45,14 +43,27 @@ export function mountScene(host, mode, onLoss) {
   }
   if (hero) object.add(grooves);
 
+  // Fine machining lines catch the key light along the extruded faces.
+  const grain = document.createElement('canvas');
+  grain.width = 16;
+  grain.height = 256;
+  const brush = grain.getContext('2d');
+  for (let y = 0; y < grain.height; y++) {
+    const shade = Math.round(221 + 11 * Math.sin(y * 2.1) + 8 * Math.cos(y * .13));
+    brush.fillStyle = 'rgb(' + [shade, shade, shade].join(',') + ')';
+    brush.fillRect(0, y, grain.width, 1);
+  }
+  const brushed = new THREE.CanvasTexture(grain);
+  brushed.colorSpace = THREE.SRGBColorSpace;
+  metal.map = brushed;
   const surround = [];
   if (hero) {
+    const finGeometry = new RoundedBoxGeometry(1, 1, 1, 2, .035);
     for (let i = -3; i <= 3; i += 1) {
       if (i === 0) continue;
-      const fin = new THREE.Mesh(box, metal);
+      const fin = new THREE.Mesh(finGeometry, metal);
       fin.scale.set(.22, 2.35, 2.87);
       fin.position.set(i * .82, 1.16, 0);
-      fin.add(new THREE.LineSegments(boxEdges, edge));
       object.add(fin);
       surround.push({ fin, index: i });
     }
@@ -62,7 +73,7 @@ export function mountScene(host, mode, onLoss) {
   const colors = new THREE.Float32BufferAttribute(new Float32Array(pos.count * 3), 3);
   fieldGeometry.setAttribute('color', colors);
   const field = new THREE.Mesh(fieldGeometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
-  const outline = new THREE.LineSegments(boxEdges, new THREE.LineBasicMaterial({ color: 0x4a355e, transparent: true, opacity: .58 }));
+  const outline = new THREE.LineSegments(boxEdges, new THREE.LineBasicMaterial({ color: 0x39473f, transparent: true, opacity: .58 }));
   field.add(outline);
   object.add(field);
 
@@ -100,7 +111,7 @@ export function mountScene(host, mode, onLoss) {
   scene.add(shadow);
 
   const color = new THREE.Color();
-  const neutral = new THREE.Color(0x9f91b8);
+  const neutral = new THREE.Color(0xb6bfb7);
   let oldModel;
   let oldHeat;
   function updateField(model, heat) {
@@ -176,6 +187,7 @@ export function mountScene(host, mode, onLoss) {
     geometries.forEach((geometry) => geometry.dispose());
     materials.forEach((material) => material.dispose());
     shadowTexture.dispose();
+    brushed.dispose();
     renderer.dispose();
     onLoss();
   }, { once: true });

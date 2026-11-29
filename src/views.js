@@ -80,8 +80,8 @@ export function drawProjection(canvas, { mode, progress, model, probe }) {
   ctx.fillRect(-scale * 3.3, -scale * 3.3, scale * 6.6, scale * 6.6);
   ctx.restore();
 
-  const metal = ['#9f93b7', '#716487', '#c6b9d3'];
-  const plate = ['#777084', '#564d68', '#a79bb3'];
+  const metal = ['#adb7ae', '#78857d', '#d7dfd4'];
+  const plate = ['#828d83', '#526057', '#aab6ad'];
   const finHeight = hero ? 2.5 : 1.15 + 1.35 * model.L / .15;
   const thick = hero ? .20 : .18 + .35 * model.t / .008;
   const finY = hero ? -.04 : -.70;
